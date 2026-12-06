@@ -1,12 +1,13 @@
-import { ArrowRightIcon, CheckIcon, WrenchIcon } from './Icon';
+import { ArrowRightIcon, CheckIcon } from './Icon';
+import { BrandStamp } from './BrandMark';
 import { trackEvent } from '../lib/analytics';
 
 const TRUST = ['Free, no-obligation demo', 'Beginners welcome', 'Safety-first curriculum'];
 
-const LOADOUT = [
-  { k: 'Training', v: '1-on-1, at your home' },
-  { k: 'Toolkit', v: 'Yours to keep' },
-  { k: 'Backup', v: 'Optional yearly support' },
+const PASS_PERKS = [
+  '1-on-1 training, at your home',
+  'A toolkit that’s yours to keep',
+  'Optional yearly expert backup',
 ];
 
 export function Hero() {
@@ -29,12 +30,16 @@ export function Hero() {
             </span>
           </div>
 
-          <h1 className="mt-7 text-[clamp(3.25rem,8.2vw,7rem)] leading-[0.92] tracking-[-0.04em]">
-            Your home.
-            <br />
-            Your tools.
-            <br />
-            <span className="text-amber-brand">Your skills.</span>
+          {/* Line one carries the core idea at full size; the promise and payoff sit a step smaller. */}
+          <h1 className="mt-7 tracking-[-0.04em]">
+            <span className="block text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] [text-wrap:balance]">
+              Learn to fix your home, at home.
+            </span>
+            <span className="mt-4 block text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.1] tracking-[-0.02em] text-[#C9D0E4]">
+              We bring the tools and the trainer.
+              <br />
+              <span className="text-amber-brand">You earn the clap.</span>
+            </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#C9D0E4]">
@@ -80,59 +85,72 @@ export function Hero() {
   );
 }
 
-/** "Player card" that frames the visitor as an apprentice whose first unlock is the demo. */
+/**
+ * A printed "member pass" that frames the visitor as an apprentice whose first
+ * unlock is the demo. Deliberately has nothing that looks like a form field
+ * (no outlined boxes) and is tilted like a sticker, so nobody tries to type in it.
+ */
 function ApprenticeCard() {
   return (
-    <div className="relative mx-auto max-w-[420px]">
-      <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
-      <div className="relative flex flex-col gap-5 rounded-[28px] border-[3px] border-ink bg-cream p-6 text-ink sm:p-7">
-        <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em]">
-          <span>SelfClap apprentice</span>
-          <span className="rounded-full bg-ink px-2.5 py-1 text-amber-brand">Level 01</span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full border-4 border-amber-brand bg-ink text-amber-brand">
-            <WrenchIcon size={48} strokeWidth={2} aria-hidden />
+    <div className="mx-auto max-w-[400px] -rotate-3">
+      <div className="relative">
+        <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-[26px] bg-amber-brand" />
+        <div className="relative overflow-hidden rounded-[26px] border-[3px] border-ink bg-cream text-ink">
+          <div className="flex items-center justify-between bg-ink px-5 py-3 font-display text-[13px] font-extrabold uppercase tracking-[0.15em] text-amber-brand">
+            <span>Home hero pass</span>
+            <span className="text-white">Lvl 01</span>
           </div>
-          <div>
-            <p className="font-display text-[40px] font-extrabold leading-none tracking-tight">YOU</p>
-            <p className="mt-1 text-sm font-medium text-ink-muted">Hero of your own home, in training</p>
-          </div>
-        </div>
 
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">Your loadout</p>
-          <dl className="mt-2.5 flex flex-col gap-2 text-sm">
-            {LOADOUT.map(({ k, v }) => (
-              <div key={k} className="flex justify-between gap-3 rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-3">
-                <dt className="font-semibold">{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-            <div className="flex justify-between gap-3 rounded-xl bg-ink px-3.5 py-3 text-white">
-              <dt className="font-semibold">Safety code</dt>
-              <dd className="font-bold text-leaf">Always on</dd>
+          <div className="flex items-center gap-3.5 px-5 pb-2 pt-4">
+            <BrandStamp size={116} className="shrink-0 -rotate-[8deg]" />
+            <div className="flex flex-col gap-1">
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-amber-deep">Issued to</span>
+              <span className="font-display text-[44px] font-extrabold leading-[0.9] tracking-tight">YOU</span>
+              <span className="text-sm text-ink-muted">Hero of your own home, in training</span>
             </div>
-          </dl>
-        </div>
+          </div>
 
-        <div>
-          <div className="flex justify-between text-[13px] font-semibold">
-            <span>Skills to unlock</span>
-            <span>12</span>
-          </div>
-          <div className="mt-2 flex gap-1" aria-hidden>
-            {Array.from({ length: 6 }, (_, i) => (
-              <span
-                key={i}
-                className={`h-2.5 flex-1 rounded-[3px] border-[1.5px] border-ink ${i === 0 ? 'bg-amber-brand' : 'bg-white'}`}
-              />
+          <ul className="px-6 pb-1.5 pt-1 text-[15px]">
+            {PASS_PERKS.map((perk) => (
+              <li key={perk} className="flex items-center gap-3 border-b-[1.5px] border-dashed border-[#D9CBAE] py-2.5">
+                <PerkTick />
+                {perk}
+              </li>
             ))}
+            <li className="flex items-center gap-3 py-2.5">
+              <PerkTick />
+              <span>
+                Safety code: <strong>always on</strong>
+              </span>
+            </li>
+          </ul>
+
+          <div aria-hidden className="mt-1.5 border-t-[3px] border-dotted border-ink" />
+          <div className="flex flex-col gap-2 px-6 pb-4 pt-3.5">
+            <div className="flex justify-between text-[13px] font-bold">
+              <span>Skills to unlock</span>
+              <span>12</span>
+            </div>
+            <div className="flex gap-1" aria-hidden>
+              {Array.from({ length: 6 }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-2 flex-1 rounded-full ${i === 0 ? 'bg-amber-brand' : 'bg-[#E6DAC2]'}`}
+                />
+              ))}
+            </div>
+            <p className="text-xs text-ink-muted">First unlock: your free demo</p>
           </div>
-          <p className="mt-2 text-xs text-ink-muted">First unlock: your free demo</p>
         </div>
       </div>
     </div>
+  );
+}
+
+function PerkTick() {
+  return (
+    <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-leaf text-ink" aria-hidden>
+      <CheckIcon size={13} strokeWidth={3.2} />
+    </span>
   );
 }
