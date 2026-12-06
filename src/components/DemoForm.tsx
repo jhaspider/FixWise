@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { CheckIcon, PhoneIcon } from './Icon';
+import { ArrowRightIcon, CheckIcon, PhoneIcon } from './Icon';
 import { trackEvent } from '../lib/analytics';
 
 type FormValues = {
@@ -142,83 +142,40 @@ export function DemoForm() {
 
   if (status === 'success') {
     return (
-      <section id="demo" className="py-20 md:py-28">
-        <div className="container-tight">
-          <div className="mx-auto max-w-2xl card text-center">
-            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf-soft text-leaf">
-              <CheckIcon size={28} />
-            </div>
-            <h2 className="mt-5 font-display text-2xl font-semibold text-ink sm:text-3xl">
-              Thank you for your interest!
-            </h2>
-            <p className="mt-3 text-base text-ink-muted">
-              We've received your request. Our team will get in touch with you
-              shortly to arrange your free demonstration.
-            </p>
-            <button
-              type="button"
-              className="btn-ghost mt-6"
-              onClick={() => {
-                setStatus('idle');
-                startedRef.current = false;
-              }}
-            >
-              Submit another response
-            </button>
-          </div>
+      <DemoShell>
+        <div role="status" className="flex flex-col items-start gap-4 py-4">
+          <span className="grid h-[72px] w-[72px] place-items-center rounded-full border-[3px] border-ink bg-leaf">
+            <CheckIcon size={36} strokeWidth={3} aria-hidden />
+          </span>
+          <p className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-amber-deep">
+            Level 01 unlocked
+          </p>
+          <h3 className="text-4xl leading-tight tracking-tight">Thank you for your interest!</h3>
+          <p className="text-[17px] leading-relaxed text-ink-muted">
+            We've received your request. Our team will get in touch with you
+            shortly.
+          </p>
+          <button
+            type="button"
+            className="btn-ghost mt-2 rounded-xl"
+            onClick={() => {
+              setStatus('idle');
+              startedRef.current = false;
+            }}
+          >
+            Submit another response
+          </button>
         </div>
-      </section>
+      </DemoShell>
     );
   }
 
   return (
-    <section id="demo" className="py-20 md:py-28">
-      <div className="container-tight">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <span className="pill">Request a demo</span>
-            <h2 className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">
-              Interested in learning these skills?
-            </h2>
-            <p className="mt-4 text-lg text-ink-muted">
-              We are speaking with Bengaluru households to understand their
-              needs and shape our pilot programme. Request a free demonstration
-              and help us build something useful.
-            </p>
-
-            <ul className="mt-8 space-y-3 text-sm text-ink">
-              {[
-                'A short, no-obligation conversation.',
-                'An at-home demonstration where it makes sense.',
-                'Your feedback shapes the pilot programme.',
-              ].map((b) => (
-                <li key={b} className="flex items-start gap-3">
-                  <CheckIcon size={18} className="mt-0.5 shrink-0 text-leaf" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-card ring-1 ring-ink/5">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-soft text-ink">
-                <PhoneIcon size={20} />
-              </div>
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
-                  Prefer to talk?
-                </p>
-                <p className="text-sm font-semibold text-ink">
-                  We'll call you back once you submit the form.
-                </p>
-              </div>
-            </div>
-          </div>
-
+    <DemoShell>
           <form
             noValidate
             onSubmit={onSubmit}
             aria-labelledby="demo-form-heading"
-            className="card lg:col-span-7"
           >
             <h3 id="demo-form-heading" className="sr-only">
               Demo request form
@@ -297,24 +254,25 @@ export function DemoForm() {
 
             <fieldset className="mt-5">
               <legend className="label">
-                Areas of interest <span className="text-red-500">*</span>
+                Areas of interest — pick your power set{' '}
+                <span className="text-red-600">*</span>
               </legend>
               <div className="grid gap-2 sm:grid-cols-3">
                 {(
                   [
                     { v: 'plumbing', label: 'Plumbing' },
                     { v: 'electrical', label: 'Electrical safety & basics' },
-                    { v: 'both', label: 'Both' },
+                    { v: 'both', label: 'Both — the full set' },
                   ] as const
                 ).map((o) => {
                   const selected = values.interest === o.v;
                   return (
                     <label
                       key={o.v}
-                      className={`cursor-pointer rounded-xl border px-4 py-3 text-sm font-medium transition ${
+                      className={`flex min-h-[56px] cursor-pointer items-center justify-center rounded-xl border-2 px-4 py-3 text-center text-[15px] transition has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-amber-brand ${
                         selected
-                          ? 'border-amber-brand bg-amber-soft/60 text-ink'
-                          : 'border-ink/15 bg-white text-ink-muted hover:border-ink/30'
+                          ? 'border-ink bg-amber-brand font-bold text-ink shadow-[3px_3px_0_#0A0F1F]'
+                          : 'border-ink/25 bg-white font-semibold text-ink hover:border-ink'
                       }`}
                     >
                       <input
@@ -401,7 +359,7 @@ export function DemoForm() {
             {!configured && status !== 'error' && (
               <div
                 role="status"
-                className="mt-5 rounded-xl border border-amber-brand/30 bg-amber-soft/40 p-4 text-xs text-ink"
+                className="mt-5 rounded-xl border-2 border-amber-brand bg-cream p-4 text-xs text-ink"
               >
                 <strong className="font-semibold">Setup pending:</strong>{' '}
                 <code className="rounded bg-white/70 px-1">
@@ -414,10 +372,11 @@ export function DemoForm() {
 
             <button
               type="submit"
-              className="btn-primary mt-6 w-full sm:w-auto"
+              className="btn-hero mt-6 w-full font-display text-xl"
               disabled={status === 'submitting'}
             >
               {status === 'submitting' ? 'Sending…' : 'Request My Free Demo'}
+              {status !== 'submitting' && <ArrowRightIcon size={20} strokeWidth={2.6} />}
             </button>
 
             <p className="mt-4 text-xs leading-relaxed text-ink-muted">
@@ -426,11 +385,69 @@ export function DemoForm() {
               purpose.
             </p>
           </form>
+    </DemoShell>
+  );
+}
+
+/** Dark "mission briefing" section: pitch on the left, the white form card (with an amber offset) on the right. */
+function DemoShell({ children }: { children: React.ReactNode }) {
+  return (
+    <section id="demo" className="relative scroll-mt-16 overflow-hidden bg-ink py-20 text-white md:py-28">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1D2747_1.2px,transparent_1.2px)] [background-size:22px_22px]"
+      />
+      <div className="container-tight relative grid items-start gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <span className="inline-flex rounded-full bg-amber-brand px-3.5 py-2 text-[13px] font-extrabold uppercase tracking-wide text-ink">
+            Level 01 · Your free demo
+          </span>
+          <h2 className="mt-6 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">
+            Interested in learning these skills?
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-[#C9D0E4]">
+            We are speaking with Bengaluru households to understand their
+            needs and shape our pilot programme. Request a free demonstration
+            and help us build something useful.
+          </p>
+
+          <ul className="mt-7 flex flex-col gap-3 text-base">
+            {[
+              'A short, no-obligation conversation',
+              'An at-home demonstration where it makes sense',
+              'Your feedback shapes the pilot programme',
+            ].map((b) => (
+              <li key={b} className="flex items-center gap-3">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-leaf text-ink">
+                  <CheckIcon size={16} strokeWidth={3} aria-hidden />
+                </span>
+                {b}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex items-center gap-3.5 rounded-2xl border-[1.5px] border-ink-line bg-ink-soft p-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-brand text-ink">
+              <PhoneIcon size={22} strokeWidth={2.2} aria-hidden />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-ink-mist">Prefer to talk?</p>
+              <p className="font-semibold">We'll call you back once you submit the form.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative lg:col-span-7">
+          <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
+          <div className="relative rounded-[28px] border-[3px] border-ink bg-white p-6 text-ink sm:p-8">
+            {children}
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
 
 function Field({
   id,
@@ -449,7 +466,7 @@ function Field({
     <div>
       <label htmlFor={id} className="label">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-red-600">*</span>}
       </label>
       {input}
       {error && (

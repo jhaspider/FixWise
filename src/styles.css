@@ -13,14 +13,26 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-amber-brand ring-offset-2 ring-offset-cream rounded;
+    @apply outline-none ring-[3px] ring-amber-brand ring-offset-2 ring-offset-ink rounded;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight;
+    @apply font-display font-extrabold tracking-tight;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
 
@@ -29,13 +41,34 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
+  /* Small all-caps label above section headings. */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.12em] text-amber-deep sm:text-[13px];
+  }
+
+  .eyebrow-dark {
+    @apply eyebrow text-amber-brand;
+  }
+
+  .heading-xl {
+    @apply text-[clamp(2.4rem,5vw,4rem)] leading-none tracking-[-0.03em] [text-wrap:balance];
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
-      focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition;
+  }
+
+  /* Bold "comic" CTA: thick outline, hard offset shadow, lifts on hover. */
+  .btn-hero {
+    @apply inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-2xl border-2 border-ink bg-amber-brand px-7
+      text-base font-extrabold text-ink shadow-pop-sm transition
+      hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0A0F1F]
+      active:translate-x-0 active:translate-y-0 active:shadow-none
+      disabled:cursor-not-allowed disabled:opacity-70;
   }
 
   .btn-primary {
-    @apply btn bg-amber-brand text-ink shadow-cta hover:bg-amber-500 active:translate-y-px;
+    @apply btn bg-amber-brand text-ink hover:bg-amber-soft active:translate-y-px;
   }
 
   .btn-secondary {
@@ -43,28 +76,28 @@
   }
 
   .btn-ghost {
-    @apply btn border border-ink/15 bg-white/60 text-ink hover:bg-white;
+    @apply btn border-2 border-ink bg-white text-ink hover:bg-cream;
   }
 
-  .card {
-    @apply rounded-2xl bg-white p-6 shadow-card ring-1 ring-ink/5;
+  .card-pop {
+    @apply rounded-3xl border-[3px] border-ink bg-white p-7 shadow-pop;
   }
 
   .label {
-    @apply mb-1.5 block text-sm font-medium text-ink;
+    @apply mb-2 block text-sm font-semibold text-ink;
   }
 
   .input {
-    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60
-      focus:border-amber-brand focus:outline-none focus:ring-2 focus:ring-amber-brand/40;
+    @apply w-full min-h-[50px] rounded-xl border-2 border-ink/25 bg-cream-warm px-4 py-3 text-base text-ink placeholder:text-ink-muted/70
+      focus:border-ink focus:outline-none focus:ring-[3px] focus:ring-amber-brand;
   }
 
   .input-error {
-    @apply border-red-400 focus:border-red-500 focus:ring-red-400/40;
+    @apply border-red-500 focus:border-red-600 focus:ring-red-300;
   }
 
   .pill {
-    @apply inline-flex items-center gap-2 rounded-full bg-amber-soft/60 px-3 py-1 text-xs font-semibold text-ink;
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-line bg-ink-soft px-3.5 py-2 text-[13px] font-semibold text-amber-soft;
   }
 }
 
