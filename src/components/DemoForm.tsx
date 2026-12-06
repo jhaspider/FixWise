@@ -22,6 +22,8 @@ const INITIAL: FormValues = {
   problems: '',
 };
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
 type Errors = Partial<Record<keyof FormValues, string>>;
 
 function validate(values: FormValues): Errors {
@@ -55,8 +57,10 @@ export function DemoForm() {
   const [errorMessage, setErrorMessage] = useState<string>('');
   const startedRef = useRef(false);
 
-  const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
-  const configured = Boolean(endpoint && endpoint.length > 0);
+  // Web3Forms access key. It is designed to be public (it can only send to the
+  // inbox it was created for), so it is fine to ship in the client bundle.
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+  const configured = Boolean(accessKey && accessKey.length > 0);
 
   const setField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     if (!startedRef.current) {
@@ -91,7 +95,7 @@ export function DemoForm() {
     if (!configured) {
       setStatus('error');
       setErrorMessage(
-        'The form endpoint has not been configured yet. Please set VITE_FORMSPREE_ENDPOINT. See the README for setup instructions.',
+        'The form has not been configured yet. Please set VITE_WEB3FORMS_ACCESS_KEY. See the README for setup instructions.',
       );
       trackEvent('demo_form_submission_failed', { reason: 'not_configured' });
       return;
@@ -102,6 +106,11 @@ export function DemoForm() {
 
     try {
       const payload = {
+        // Web3Forms settings: these shape the notification email.
+        access_key: accessKey,
+        subject: `New SelfClap demo request: ${values.name.trim()} (${values.locality.trim()})`,
+        from_name: 'SelfClap website',
+        // Submission fields.
         name: values.name.trim(),
         phone: values.phone.trim(),
         locality: values.locality.trim(),
@@ -113,7 +122,7 @@ export function DemoForm() {
         submittedAt: new Date().toISOString(),
       };
 
-      const res = await fetch(endpoint!, {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -122,8 +131,12 @@ export function DemoForm() {
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) {
-        throw new Error(`Request failed with status ${res.status}`);
+      // Web3Forms answers 200 with { success: true, ... } when the email is sent.
+      const result = (await res.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+      if (!res.ok || !result?.success) {
+        throw new Error(result?.message || `Request failed with status ${res.status}`);
       }
 
       setStatus('success');
@@ -363,10 +376,10 @@ export function DemoForm() {
               >
                 <strong className="font-semibold">Setup pending:</strong>{' '}
                 <code className="rounded bg-white/70 px-1">
-                  VITE_FORMSPREE_ENDPOINT
+                  VITE_WEB3FORMS_ACCESS_KEY
                 </code>{' '}
                 is not configured. Submissions will show an error until the
-                endpoint is set. See the README for setup.
+                access key is set. See the README for setup.
               </div>
             )}
 

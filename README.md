@@ -8,13 +8,13 @@ The site exists to:
 - Collect demo requests from interested households.
 - Help validate whether people actually want this service.
 
-It is intentionally lean: no backend, no auth, no database. The demo form posts directly to a hosted form service (Formspree by default), which emails you the submission.
+It is intentionally lean: no backend, no auth, no database. The demo form posts directly to a hosted form service (Web3Forms), which emails you the submission.
 
 ## Stack
 
 - Vite + React 18 + TypeScript
 - Tailwind CSS
-- Hosted form provider (Formspree-compatible JSON endpoint)
+- Hosted form provider (Web3Forms, free tier)
 - Optional lightweight analytics (Google Analytics 4 via env var)
 
 ## Project structure
@@ -48,7 +48,7 @@ public/
 ```bash
 npm install
 cp .env.example .env.local
-# edit .env.local — paste your Formspree endpoint
+# edit .env.local — paste your Web3Forms access key
 npm run dev
 ```
 
@@ -56,37 +56,36 @@ Open http://localhost:5173.
 
 ## Configure the demo form
 
-The form uses a hosted form service so that there is no backend to run or maintain. The default integration is [Formspree](https://formspree.io).
+The form uses [Web3Forms](https://web3forms.com), a hosted form service, so there is no backend to run or maintain. The free plan covers 250 submissions a month, with no account or credit card needed.
 
-1. Create a free account at https://formspree.io.
-2. Create a new form. Formspree will give you an endpoint like `https://formspree.io/f/mnqkygzj`.
-3. Add that URL to `.env.local`:
+1. Go to https://web3forms.com, enter the email address that should receive demo requests, and click **Create Access Key**.
+2. Web3Forms emails you an access key (a UUID).
+3. Add it to `.env.local`:
 
 ```
-VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
+VITE_WEB3FORMS_ACCESS_KEY=your-access-key
 ```
 
-4. Restart the dev server (`npm run dev`).
+4. Restart the dev server (`npm run dev`), submit a test request and check the inbox (and its spam folder).
 
 ### What happens on submission
 
-The form `POST`s a JSON payload containing name, phone, locality, interest, and the optional free-text fields. Formspree then:
+The form `POST`s JSON to `https://api.web3forms.com/submit` containing name, phone, locality, interest and the optional free-text fields. Web3Forms emails it to the address the access key belongs to, with the subject `New SelfClap demo request: <name> (<locality>)`. The form shows success only when Web3Forms replies with `success: true`.
 
-- Emails the submission to the address configured on your form.
-- Runs basic spam filtering (plus the honeypot field included in the code).
-- Stores submissions in the Formspree dashboard.
+If the access key is missing, the form UI still works but shows a clear "setup pending" notice and does **not** pretend the submission went through.
 
-If the endpoint is missing, the form UI still works but shows a clear "setup pending" notice and does **not** pretend the submission went through.
+### Email notifications and limits
 
-### Email notifications
+- Notifications go to the email the access key was created with. To send them somewhere else, create a new key with that address and update `VITE_WEB3FORMS_ACCESS_KEY`.
+- **Free plan:** 250 submissions a month; Web3Forms warns you by email at 90% and 100%, then stops accepting submissions until the next month.
+- **No dashboard on the free plan** beyond 30 days of history, so the email is your record. Add `web3forms.com` to your safe-senders list so requests don't land in spam, and consider an email filter that labels them.
+- Spam protection: the form has its own hidden honeypot field (`company`); bots that fill it are silently dropped before anything is sent.
 
-Formspree sends an email to the mailbox you set when you created the form. To change where notifications go, or to add multiple recipients, update the form settings in your Formspree dashboard (**Settings → Notifications**).
-
-No email credentials or API keys live in this repo — the only configured value is the public form endpoint URL.
+The access key is not a secret: it can only deliver to the inbox it was created for, which is how Web3Forms is designed to be used from static sites.
 
 ### Using a different form provider
 
-Any provider that accepts a JSON `POST` and returns a 2xx on success will work (Basin, FormSubmit, Netlify Forms with AJAX, Web3Forms, etc.). Just replace the value of `VITE_FORMSPREE_ENDPOINT`. If you want to be strict about naming, rename the env var — it is only referenced in `src/components/DemoForm.tsx` and `src/vite-env.d.ts`.
+The provider is only referenced in `src/components/DemoForm.tsx` (endpoint, payload and success check) and `src/vite-env.d.ts`. Any service that accepts a JSON `POST` can be swapped in there.
 
 ## Scripts
 
@@ -102,11 +101,11 @@ Any provider that accepts a JSON `POST` and returns a 2xx on success will work (
 
 The output is a fully static site in `dist/`. Any static host works:
 
-- **Vercel / Netlify / Cloudflare Pages**: point the project at this repo, build command `npm run build`, output directory `dist`, and add `VITE_FORMSPREE_ENDPOINT` as an environment variable in the dashboard.
+- **Vercel / Netlify / Cloudflare Pages**: point the project at this repo, build command `npm run build`, output directory `dist`, and add `VITE_WEB3FORMS_ACCESS_KEY` as an environment variable in the dashboard.
 - **GitHub Pages**: run `npm run build` and publish the contents of `dist/` to the `gh-pages` branch.
 - **Any S3 / object storage + CDN**: upload `dist/` as a static website.
 
-Environment variables prefixed with `VITE_` are embedded into the client bundle at build time. Keep this in mind — only use public values here. (The form endpoint URL is safe to expose; that's how hosted form providers are designed to work.)
+Environment variables prefixed with `VITE_` are embedded into the client bundle at build time. Keep this in mind — only use public values here. (The Web3Forms access key is safe to expose; that's how it is designed to work.)
 
 ## Analytics (optional)
 
