@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ChevronIcon } from './Icon';
 
 const QA = [
   {
@@ -32,47 +31,47 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 md:py-28">
-      <div className="container-tight">
-        <div className="max-w-2xl">
-          <span className="pill bg-leaf-soft text-ink">FAQ</span>
-          <h2 className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">
-            Questions, answered.
-          </h2>
+    <section id="faq" className="scroll-mt-20 py-20 md:py-28">
+      <div className="container-tight grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="heading-xl mt-4">Questions, answered.</h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-muted">
+            Still unsure? The demo is free — ask us anything there.
+          </p>
         </div>
 
-        <ul className="mt-10 divide-y divide-ink/10 overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-ink/5">
+        <ul className="flex flex-col gap-3 lg:col-span-8">
           {QA.map((item, idx) => {
             const open = openIndex === idx;
+            const panelId = `faq-panel-${idx}`;
             return (
-              <li key={item.q}>
+              <li key={item.q} className="rounded-2xl border-2 border-ink bg-white">
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
+                  className="flex min-h-[64px] w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6"
                   aria-expanded={open}
+                  aria-controls={panelId}
                   onClick={() => setOpenIndex(open ? null : idx)}
                 >
-                  <span className="text-base font-semibold text-ink">
-                    {item.q}
-                  </span>
-                  <ChevronIcon
-                    size={20}
-                    className={`shrink-0 text-ink-muted transition-transform ${
-                      open ? 'rotate-180 text-amber-brand' : ''
+                  <span className="text-[17px] font-bold text-ink">{item.q}</span>
+                  <span
+                    aria-hidden
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink text-xl font-bold leading-none transition-transform ${
+                      open ? 'rotate-45 bg-amber-brand' : ''
                     }`}
-                  />
+                  >
+                    +
+                  </span>
                 </button>
                 <div
-                  className={`grid overflow-hidden px-6 transition-all duration-300 ease-out ${
-                    open
-                      ? 'grid-rows-[1fr] pb-5 opacity-100'
-                      : 'grid-rows-[0fr] opacity-0'
+                  id={panelId}
+                  className={`grid overflow-hidden px-5 transition-all duration-300 ease-out sm:px-6 ${
+                    open ? 'grid-rows-[1fr] pb-5 opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
                   <div className="min-h-0">
-                    <p className="text-sm leading-relaxed text-ink-muted">
-                      {item.a}
-                    </p>
+                    <p className="text-base leading-relaxed text-ink-muted">{item.a}</p>
                   </div>
                 </div>
               </li>

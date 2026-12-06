@@ -1,4 +1,5 @@
-import { BoltIcon, CheckIcon, ShieldIcon, WrenchIcon } from './Icon';
+import type { ReactNode } from 'react';
+import { BoltIcon, DropletIcon, ShieldCheckIcon } from './Icon';
 
 const plumbing = [
   'Understanding taps and fittings',
@@ -20,44 +21,47 @@ const electrical = [
 
 export function Learn() {
   return (
-    <section id="learn" className="bg-cream-warm py-20 md:py-28">
+    <section id="learn" className="scroll-mt-20 bg-ink py-20 text-white md:py-28">
       <div className="container-tight">
-        <div className="max-w-2xl">
-          <span className="pill">What you'll learn</span>
-          <h2 className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">
-            Practical skills for everyday life.
-          </h2>
-          <p className="mt-4 text-lg text-ink-muted">
+        <div className="max-w-3xl">
+          <p className="eyebrow-dark">Your skill tree · 12 unlocks</p>
+          <h2 className="heading-xl mt-4">Practical skills for everyday life.</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink-mist">
             A focused curriculum covering the things that come up most often in
             an urban apartment — and the awareness to recognise what should be
             left to a professional.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <LearnCard
-            colour="leaf"
-            label="Module 1"
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <PowerSet
+            tone="leaf"
+            label="Power set 01"
             title="Plumbing Basics"
-            icon={<WrenchIcon size={22} />}
+            icon={<DropletIcon size={30} strokeWidth={2.2} />}
             topics={plumbing}
           />
-          <LearnCard
-            colour="amber"
-            label="Module 2"
+          <PowerSet
+            tone="amber"
+            label="Power set 02"
             title="Electrical Safety & Basics"
-            icon={<BoltIcon size={22} />}
+            icon={<BoltIcon size={30} strokeWidth={2.2} />}
             topics={electrical}
           />
         </div>
 
-        <div className="mt-10 rounded-2xl border border-amber-brand/30 bg-amber-soft/40 p-6">
-          <div className="flex items-start gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-brand text-ink">
-              <ShieldIcon size={20} />
-            </div>
-            <p className="text-sm leading-relaxed text-ink">
-              <strong className="font-semibold">A note on safety.</strong>{' '}
+        <aside
+          aria-label="Safety note"
+          className="mt-6 flex flex-col gap-5 rounded-3xl border-[3px] border-amber-brand bg-cream p-7 text-ink sm:flex-row sm:items-center sm:gap-6 sm:px-8"
+        >
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-ink text-amber-brand">
+            <ShieldCheckIcon size={30} strokeWidth={2.2} aria-hidden />
+          </span>
+          <div>
+            <p className="font-display text-2xl font-extrabold tracking-tight">
+              The hero code: real heroes know their limits.
+            </p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-[#3A4260]">
               Training covers only clearly defined, safe household maintenance
               activities. Electrical repairs involving wiring, distribution
               boards or fixed electrical circuits must be handled by qualified
@@ -65,50 +69,55 @@ export function Learn() {
               hazardous electrical or plumbing work.
             </p>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );
 }
 
-function LearnCard({
-  colour,
+function PowerSet({
+  tone,
   label,
   title,
   icon,
   topics,
 }: {
-  colour: 'leaf' | 'amber';
+  tone: 'leaf' | 'amber';
   label: string;
   title: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   topics: string[];
 }) {
-  const iconBg = colour === 'leaf' ? 'bg-leaf-soft' : 'bg-amber-soft';
-  const stripe = colour === 'leaf' ? 'bg-leaf' : 'bg-amber-brand';
+  const accentBg = tone === 'leaf' ? 'bg-leaf' : 'bg-amber-brand';
+  const accentText = tone === 'leaf' ? 'text-leaf' : 'text-amber-brand';
+  const accentBorder = tone === 'leaf' ? 'border-leaf' : 'border-amber-brand';
 
   return (
-    <article className="card relative overflow-hidden">
-      <span className={`absolute inset-y-0 left-0 w-1.5 ${stripe}`} aria-hidden />
-      <div className="flex items-center gap-3 pl-3">
-        <div className={`grid h-11 w-11 place-items-center rounded-xl ${iconBg} text-ink`}>
+    <article className="flex flex-col gap-6 rounded-[28px] border-2 border-ink-line bg-ink-soft p-7 sm:p-8">
+      <div className="flex items-center gap-4">
+        <span className={`grid h-[60px] w-[60px] shrink-0 place-items-center rounded-2xl text-ink ${accentBg}`} aria-hidden>
           {icon}
-        </div>
+        </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-            {label}
-          </p>
-          <h3 className="text-xl font-semibold text-ink">{title}</h3>
+          <p className={`text-xs font-bold uppercase tracking-[0.1em] ${accentText}`}>{label}</p>
+          <h3 className="text-[28px] tracking-tight sm:text-[30px]">{title}</h3>
         </div>
       </div>
-      <ul className="mt-6 space-y-3 pl-3">
-        {topics.map((t) => (
-          <li key={t} className="flex items-start gap-3 text-sm text-ink">
-            <CheckIcon size={18} className="mt-0.5 shrink-0 text-leaf" />
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+      <ol className="flex flex-col gap-2 text-base">
+        {topics.map((t, i) => {
+          // The last topic in each set is "know when to call a pro" — flag it with a dashed outline.
+          const last = i === topics.length - 1;
+          return (
+            <li
+              key={t}
+              className={`flex items-center gap-3.5 rounded-xl bg-ink px-3.5 py-3 ${last ? `border-[1.5px] border-dashed ${accentBorder}` : ''}`}
+            >
+              <span className={`w-7 font-display font-extrabold ${accentText}`}>0{i + 1}</span>
+              {t}
+            </li>
+          );
+        })}
+      </ol>
     </article>
   );
 }

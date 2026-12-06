@@ -5,20 +5,23 @@ export default {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#0F172A',
-          soft: '#1E293B',
-          muted: '#475569',
+          DEFAULT: '#0A0F1F',
+          soft: '#121A33',
+          line: '#2C3760',
+          muted: '#4A5168',
+          mist: '#AEB6CF',
         },
         cream: {
-          DEFAULT: '#FAF7F2',
-          warm: '#F5EFE6',
+          DEFAULT: '#FFF6E5',
+          warm: '#FFFDF8',
         },
         amber: {
-          brand: '#F59E0B',
-          soft: '#FDE68A',
+          brand: '#FFB800',
+          soft: '#FFD666',
+          deep: '#8A5A00',
         },
         leaf: {
-          DEFAULT: '#16A34A',
+          DEFAULT: '#3DDC84',
           soft: '#DCFCE7',
         },
       },
@@ -35,15 +38,27 @@ export default {
           'sans-serif',
         ],
         display: [
-          '"Fraunces"',
-          '"Playfair Display"',
-          'Georgia',
-          'serif',
+          '"Bricolage Grotesque"',
+          '"Arial Black"',
+          'ui-sans-serif',
+          'sans-serif',
         ],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.08)',
-        cta: '0 10px 30px -10px rgba(245, 158, 11, 0.6)',
+        card: '0 1px 2px rgba(10, 15, 31, 0.04), 0 8px 24px -8px rgba(10, 15, 31, 0.08)',
+        cta: '0 10px 30px -10px rgba(255, 184, 0, 0.6)',
+        pop: '8px 8px 0 #0A0F1F',
+        'pop-sm': '4px 4px 0 #0A0F1F',
+        'pop-white': '4px 4px 0 #FFFFFF',
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 38s linear infinite',
       },
       borderRadius: {
         xl2: '1.25rem',

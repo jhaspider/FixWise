@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
+import { Marquee } from './components/Marquee';
 import { Problem } from './components/Problem';
 import { Learn } from './components/Learn';
 import { HowItWorks } from './components/HowItWorks';
@@ -21,13 +22,14 @@ export default function App() {
     <div className="min-h-screen bg-cream text-ink">
       <a
         href="#demo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-cream"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
       >
         Skip to demo request
       </a>
       <Navigation />
       <main>
         <Hero />
+        <Marquee />
         <Problem />
         <Learn />
         <HowItWorks />
