@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAF7F2"/>
+      <stop offset="1" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(90,120)">
+    <rect width="72" height="72" rx="16" fill="#0F172A"/>
+    <text x="100" y="52" font-family="Inter, sans-serif" font-size="40" font-weight="700" fill="#0F172A">FixWise</text>
+  </g>
+  <text x="90" y="310" font-family="Fraunces, Georgia, serif" font-size="88" font-weight="700" fill="#0F172A">Your home.</text>
+  <text x="90" y="400" font-family="Fraunces, Georgia, serif" font-size="88" font-weight="700" fill="#0F172A">Your tools.</text>
+  <text x="90" y="490" font-family="Fraunces, Georgia, serif" font-size="88" font-weight="700" fill="#F59E0B">Your skills.</text>
+  <text x="90" y="560" font-family="Inter, sans-serif" font-size="26" fill="#475569">Practical home maintenance training in Bengaluru.</text>
+</svg>
