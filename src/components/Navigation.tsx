@@ -1,22 +1,21 @@
 import { useState } from 'react';
-import { ArrowRightIcon, BoltIcon } from './Icon';
+import { ArrowRightIcon } from './Icon';
+import { BrandMark } from './BrandMark';
 import { trackEvent } from '../lib/analytics';
 
 const LINKS = [
   { href: '#learn', label: 'Skill tree' },
   { href: '#how', label: 'How it works' },
-  { href: '#why', label: 'Why FixWise' },
+  { href: '#why', label: 'Why SelfClap' },
   { href: '#faq', label: 'FAQ' },
 ];
 
 export function Logo() {
   return (
     <>
-      <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-amber-brand text-ink">
-        <BoltIcon size={20} strokeWidth={2.4} />
-      </span>
+      <BrandMark size={40} />
       <span className="font-display text-[22px] font-extrabold tracking-tight text-white">
-        FixWise
+        Self<span className="text-amber-brand">Clap</span>
       </span>
     </>
   );
@@ -35,7 +34,7 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#222B47] bg-ink">
       <nav className="container-tight flex items-center justify-between gap-4 py-3.5">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="FixWise home">
+        <a href="#top" className="flex items-center gap-2.5" aria-label="SelfClap home">
           <Logo />
         </a>
 

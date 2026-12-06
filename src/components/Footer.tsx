@@ -10,7 +10,7 @@ export function Footer() {
           <span className="ml-1">Bengaluru pilot programme</span>
         </div>
         <p>
-          &copy; {year} FixWise. Teaching safe household maintenance, not
+          &copy; {year} SelfClap. Teaching safe household maintenance, not
           professional trade work.
         </p>
       </div>

@@ -1,17 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FAF7F2"/>
-      <stop offset="1" stop-color="#F5EFE6"/>
-    </linearGradient>
+    <path id="ring" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <g transform="translate(90,120)">
-    <rect width="72" height="72" rx="16" fill="#0F172A"/>
-    <text x="100" y="52" font-family="Inter, sans-serif" font-size="40" font-weight="700" fill="#0F172A">FixWise</text>
+  <rect width="1200" height="630" fill="#0A0F1F"/>
+  <g transform="translate(90,90)">
+    <text x="0" y="40" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF">Self<tspan fill="#FFB800">Clap</tspan></text>
   </g>
-  <text x="90" y="310" font-family="Fraunces, Georgia, serif" font-size="88" font-weight="700" fill="#0F172A">Your home.</text>
-  <text x="90" y="400" font-family="Fraunces, Georgia, serif" font-size="88" font-weight="700" fill="#0F172A">Your tools.</text>
-  <text x="90" y="490" font-family="Fraunces, Georgia, serif" font-size="88" font-weight="700" fill="#F59E0B">Your skills.</text>
-  <text x="90" y="560" font-family="Inter, sans-serif" font-size="26" fill="#475569">Practical home maintenance training in Bengaluru.</text>
+  <text x="90" y="300" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-size="96" font-weight="800" fill="#FFFFFF">Your home.</text>
+  <text x="90" y="400" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-size="96" font-weight="800" fill="#FFFFFF">Your tools.</text>
+  <text x="90" y="500" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-size="96" font-weight="800" fill="#FFB800">Your skills.</text>
+  <text x="90" y="562" font-family="Inter, sans-serif" font-size="26" fill="#AEB6CF">Practical home maintenance training in Bengaluru.</text>
+  <g transform="translate(760,150) scale(3.6)">
+    <circle cx="50" cy="50" r="49" fill="#FFB800"/>
+    <circle cx="50" cy="50" r="46" fill="#0A0F1F"/>
+    <circle cx="50" cy="50" r="34" fill="none" stroke="#FFB800" stroke-width="1.2"/>
+    <text font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="7.6" fill="#FFF6E5"><textPath href="#ring" textLength="254" lengthAdjust="spacing">HOME HERO • SELF CLAP • HOME HERO • SELF CLAP •</textPath></text>
+    <g transform="translate(21 19) scale(0.58)"><rect x="41" y="74" width="7" height="16" rx="2.5" fill="#FFB800"></rect><rect x="52" y="74" width="7" height="16" rx="2.5" fill="#FFB800"></rect><path d="M40 34 Q50 30 60 34 L68 39 Q71 58 78 80 Q71 77 65 82 Q58 77 50 82 Q42 77 35 82 Q29 77 22 80 Q29 58 32 39 Z" fill="#FFB800"></path><circle cx="50" cy="23" r="8" fill="#FFB800"></circle><g transform="translate(40 44) scale(0.85)"><path d="M12 2.5c-.6 2.9-2.4 5.6-4.6 7.5C5.7 11.6 5 13.4 5 15.3a7 7 0 0 0 14 0c0-1.9-.7-3.7-2.4-5.3C14.4 8.1 12.6 5.4 12 2.5z" fill="#0A0F1F"></path><path d="M12.9 9.6 9.3 15.2h2.8l-.9 4.3 3.7-5.6h-2.8z" fill="#FFB800"></path></g></g>
+  </g>
 </svg>

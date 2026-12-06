@@ -1,6 +1,6 @@
-# FixWise
+# SelfClap
 
-A single-page marketing site for **FixWise** — a customer-discovery landing page for a hands-on home maintenance training service, piloting in Bengaluru.
+A single-page marketing site for **SelfClap** (formerly FixWise) — a customer-discovery landing page for a hands-on home maintenance training service, piloting in Bengaluru.
 
 The site exists to:
 
@@ -135,7 +135,7 @@ The copy intentionally avoids making unsupported claims:
 
 - The ₹5,000–₹6,000 annual savings figure is framed as a **hypothesis** to be tested with pilot participants, not a guarantee.
 - The service is positioned as a **pilot in Bengaluru**, not a nationally available offering.
-- A prominent safety disclaimer makes clear that FixWise does not train people as electricians or plumbers.
+- A prominent safety disclaimer makes clear that SelfClap does not train people as electricians or plumbers.
 
 If you edit the copy, keep the same tone — friendly, confident, practical, never aggressive or exaggerated.
 
