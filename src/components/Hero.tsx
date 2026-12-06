@@ -87,7 +87,7 @@ function ApprenticeCard() {
       <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
       <div className="relative flex flex-col gap-5 rounded-[28px] border-[3px] border-ink bg-cream p-6 text-ink sm:p-7">
         <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em]">
-          <span>FixWise apprentice</span>
+          <span>SelfClap apprentice</span>
           <span className="rounded-full bg-ink px-2.5 py-1 text-amber-brand">Level 01</span>
         </div>
 

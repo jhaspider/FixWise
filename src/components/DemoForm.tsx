@@ -381,7 +381,7 @@ export function DemoForm() {
 
             <p className="mt-4 text-xs leading-relaxed text-ink-muted">
               By submitting this form, you agree to be contacted regarding the
-              FixWise pilot programme. Your details will only be used for this
+              SelfClap pilot programme. Your details will only be used for this
               purpose.
             </p>
           </form>
