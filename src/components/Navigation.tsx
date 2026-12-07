@@ -4,7 +4,7 @@ import { BrandMark } from './BrandMark';
 import { trackEvent } from '../lib/analytics';
 
 const LINKS = [
-  { href: '#learn', label: 'Skill tree' },
+  { href: '#learn', label: 'Course content' },
   { href: '#how', label: 'How it works' },
   { href: '#why', label: 'Why SelfClap' },
   { href: '#faq', label: 'FAQ' },

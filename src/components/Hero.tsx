@@ -63,7 +63,7 @@ export function Hero() {
               className="inline-flex min-h-[56px] items-center rounded-2xl border-2 border-ink-line px-6 font-semibold text-white transition hover:bg-white hover:text-ink"
               onClick={() => trackEvent('cta_explore_learn_click', { location: 'hero_secondary' })}
             >
-              See the skill tree
+              See the course content
             </a>
           </div>
 

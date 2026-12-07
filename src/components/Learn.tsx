@@ -24,7 +24,7 @@ export function Learn() {
     <section id="learn" className="scroll-mt-20 bg-ink py-20 text-white md:py-28">
       <div className="container-tight">
         <div className="max-w-3xl">
-          <p className="eyebrow-dark">Your skill tree · 12 unlocks</p>
+          <p className="eyebrow-dark">Course content · 12 skills</p>
           <h2 className="heading-xl mt-4">Practical skills for everyday life.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-mist">
             A focused curriculum covering the things that come up most often in
