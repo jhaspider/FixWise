@@ -18,7 +18,7 @@ visitor ──► Cloudflare (DNS, CDN, SSL)  ──►  Azure Static Web Apps (
 | `infra/01-azure-create.sh` | Creates the resource group and the Static Web App (Free), then stores its deploy token as a GitHub secret. |
 | `infra/02-connect-domain.sh` | Creates the Cloudflare DNS records, adds `selfclap.in` and `www.selfclap.in` to Azure, publishes the TXT validation token, and waits until both have SSL. |
 | `infra/03-cloudflare-proxy.sh on\|off` | Turns Cloudflare's proxy/CDN on (with SSL **Full (strict)** and Always Use HTTPS) or back off. |
-| `.github/workflows/azure-static-web-apps.yml` | Runs only when code is merged or pushed to `main`: install, lint, build, deploy. Pull requests don't trigger it. You can also redeploy `main` by hand from the Actions tab. |
+| `.github/workflows/azure-static-web-apps.yml` | Starts when code is merged or pushed to `main` (or by hand from the Actions tab), then **waits for a maintainer to approve** before it builds and deploys. Pull requests don't trigger it. |
 | `public/staticwebapp.config.json` | Azure hosting rules: long cache for hashed assets, no-cache for `index.html`, security headers. |
 
 All scripts are safe to re-run. Settings (names, region, domain) are in `infra/config.sh`.
@@ -70,10 +70,23 @@ GitHub → repo → **Settings → Secrets and variables → Actions**:
 - Secret **`VITE_WEB3FORMS_ACCESS_KEY`**: your Web3Forms access key (the demo form needs it at build time).
 - Optional variable **`VITE_GA_MEASUREMENT_ID`** if you add Google Analytics later.
 
-### 6. First deploy
+### 6. Require maintainer approval for deploys
+The workflow deploys through a GitHub environment called `production`. Set it up so every deploy waits for approval:
+
+1. GitHub → repo → **Settings → Environments** → **New environment**, name it exactly `production` → **Configure environment**. If it already exists, open it.
+2. Tick **Required reviewers** and add the maintainers who may approve deploys (up to 6 people or teams).
+3. Leave **Prevent self-review** off if you're the only maintainer, otherwise you couldn't approve your own merges.
+4. Optional: under **Deployment branches and tags**, choose **Selected branches and tags** and add `main`.
+5. **Save protection rules**.
+
+Do this **before** merging changes to `main`. Without required reviewers, the environment doesn't ask for approval and deploys go straight through.
+
+**Approving a deploy:** after a merge, the run shows **Waiting** on the Actions tab, and the reviewers get a notification. Open the run → **Review deployments** → tick `production` → **Approve and deploy**, or **Reject**.
+
+### 7. First deploy
 Merge to `main`, or GitHub → **Actions** → *Deploy to Azure Static Web Apps* → **Run workflow**. When it's green, open the `https://…azurestaticapps.net` address that step 4 printed.
 
-### 7. Connect the domain
+### 8. Connect the domain
 After Cloudflare shows the domain as **Active** (step 2):
 
 ```bash
@@ -83,13 +96,13 @@ export CF_API_TOKEN=paste-your-token
 
 This takes 5–30 minutes and ends when Azure shows both domains as **Ready** with SSL. The records start as **DNS only** (grey cloud) because Azure has to see them directly to validate the domain.
 
-### 8. Serve through Cloudflare
+### 9. Serve through Cloudflare
 ```bash
 ./infra/03-cloudflare-proxy.sh on
 ```
 This turns on the orange cloud for both records, sets SSL/TLS to **Full (strict)** and forces HTTPS.
 
-### 9. Optional: one canonical address
+### 10. Optional: one canonical address
 To send `www.selfclap.in` to `selfclap.in` (better for SEO), go to Cloudflare → **Rules → Redirect Rules** → **Create rule** → template **Redirect from WWW to root**. This only works while the proxy is on.
 
 ---

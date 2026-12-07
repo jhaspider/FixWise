@@ -1,8 +1,11 @@
 name: Deploy to Azure Static Web Apps
 
-# Runs only when code lands on main (a merged pull request or a direct push).
-# Pull requests do not build, deploy or get preview sites.
-# "Run workflow" on the Actions tab can redeploy main by hand.
+# Starts when code lands on main (a merged pull request or a direct push), or
+# from "Run workflow" on the Actions tab. Pull requests never trigger it.
+#
+# Nothing deploys without a maintainer's approval: the job uses the
+# "production" environment, whose required reviewers must approve each run
+# (Settings → Environments → production). See docs/DEPLOY.md.
 on:
   push:
     branches: [main]
@@ -21,6 +24,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     name: Build and deploy
+    # Pauses here until a required reviewer approves the deployment.
+    environment:
+      name: production
+      url: https://selfclap.in
     steps:
       - uses: actions/checkout@v5
 
