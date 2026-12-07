@@ -37,11 +37,21 @@ All scripts are safe to re-run. Settings (names, region, domain) are in `infra/c
 4. Wait until Cloudflare shows the domain as **Active**. This is usually under an hour, at most 24 hours. Cloudflare emails you when it's done.
 
 ### 3. Create a Cloudflare API token
-Cloudflare → **My Profile** → **API Tokens** → **Create Token** → template **Edit zone DNS**, then:
-- Permissions: **Zone → DNS → Edit** and add **Zone → Zone Settings → Edit**
-- Zone resources: **Include → Specific zone → selfclap.in**
+Cloudflare's token page now works with **policies**: you pick a zone inside each policy instead of in a separate "Zone resources" box.
 
-Copy the token. Don't commit it or paste it into chat; just export it in your terminal when running the scripts.
+1. Open the API tokens page:
+   - **My Profile → API Tokens**, or in the newer Settings view: **profile icon → Settings → User settings → API credentials → API tokens**.
+2. Select **Create token** and give it a name, e.g. `selfclap-deploy`.
+3. Use the **Edit zone DNS** template. If you don't see it, choose **Start from scratch → Start with a Zone policy**.
+4. In the **Zone policy**:
+   - **Resources:** select **Include**, then pick the specific zone **selfclap.in** (not *All zones*).
+   - **Permissions:** **DNS → Edit** and **Zone Settings → Edit**. Use *Bulk select* or search the permission list if they're not visible.
+5. Optional: set an expiry (for example 30 days) since it's only needed for setup.
+6. Select **Continue to summary → Create token**, then copy it straight away, because it's shown only once. New tokens start with `cfut_`.
+
+Can't find **selfclap.in** in the zone picker? The domain hasn't been added to this Cloudflare account yet (step 1), or you're signed in to a different account. If the picker only offers **All zones** and this account has no other domains, that works the same way.
+
+Don't commit the token or paste it into chat; export it in your terminal when running the scripts.
 
 ### 4. Create the Azure hosting
 Easiest in **Azure Cloud Shell** (portal → the `>_` icon → Bash), which already has `az`, `git` and `jq`:
