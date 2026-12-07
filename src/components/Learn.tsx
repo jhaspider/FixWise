@@ -11,11 +11,17 @@ const plumbing = [
 ];
 
 const electrical = [
-  'Replacing household light bulbs',
-  'Understanding common electrical components',
-  'Safe visual inspection of plugs and cords',
-  'Understanding MCBs and circuit breakers',
-  'Recognising common electrical warning signs',
+  'Electrical safety basics: switch off at the MCB before you touch anything',
+  'MCBs, RCCBs and circuit breakers: why they trip and how to reset safely',
+  'Checking for live wires with a line tester',
+  'Changing bulbs and tube lights',
+  'Insulating loose wire joints with electrical tape',
+  'Replacing a ceiling-fan capacitor',
+  'Replacing a faulty switch',
+  'Replacing a rewireable fuse',
+  'Using your tools safely: tester, pliers, screwdrivers and drill',
+  'Drilling into walls without hitting hidden wires, plus wiring basics',
+  'Recognising warning signs: burning smells, sparks, warm switches',
   'Knowing when to call a qualified electrician',
 ];
 
@@ -24,7 +30,7 @@ export function Learn() {
     <section id="learn" className="scroll-mt-20 bg-ink py-20 text-white md:py-28">
       <div className="container-tight">
         <div className="max-w-3xl">
-          <p className="eyebrow-dark">Course content · 12 skills</p>
+          <p className="eyebrow-dark">Course content · 18 skills</p>
           <h2 className="heading-xl mt-4">Practical skills for everyday life.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-mist">
             A focused curriculum covering the things that come up most often in
@@ -112,7 +118,7 @@ function PowerSet({
               key={t}
               className={`flex items-center gap-3.5 rounded-xl bg-ink px-3.5 py-3 ${last ? `border-[1.5px] border-dashed ${accentBorder}` : ''}`}
             >
-              <span className={`w-7 font-display font-extrabold ${accentText}`}>0{i + 1}</span>
+              <span className={`w-7 shrink-0 font-display font-extrabold ${accentText}`}>{String(i + 1).padStart(2, '0')}</span>
               {t}
             </li>
           );
