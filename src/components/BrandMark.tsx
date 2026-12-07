@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 type BrandMarkProps = {
   size?: number;
   className?: string;
@@ -32,6 +34,8 @@ export function BrandMark({ size = 40, className }: BrandMarkProps) {
  * so the ring text stays legible; below that, use BrandMark.
  */
 export function BrandStamp({ size = 116, className }: BrandMarkProps) {
+  // Unique per instance: the stamp appears more than once on the page.
+  const ringId = `stamp-ring-${useId().replace(/:/g, '')}`;
   return (
     <svg
       width={size}
@@ -42,12 +46,12 @@ export function BrandStamp({ size = 116, className }: BrandMarkProps) {
       focusable="false"
     >
       <defs>
-        <path id="selfclap-stamp-ring" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" />
+        <path id={ringId} d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" />
       </defs>
       <circle cx="50" cy="50" r="49" fill="#0A0F1F" />
       <circle cx="50" cy="50" r="34" fill="none" stroke="#FFB800" strokeWidth="1.2" />
       <text fontFamily="'Bricolage Grotesque', 'Arial Black', sans-serif" fontWeight="800" fontSize="7.6" fill="#FFF6E5">
-        <textPath href="#selfclap-stamp-ring" textLength="254" lengthAdjust="spacing">
+        <textPath href={`#${ringId}`} textLength="254" lengthAdjust="spacing">
           HOME HERO • SELF CLAP • HOME HERO • SELF CLAP •
         </textPath>
       </text>
