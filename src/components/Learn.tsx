@@ -5,17 +5,17 @@ import { BoltIcon, ChevronIcon, DropletIcon, ShieldCheckIcon } from './Icon';
 const PREVIEW_COUNT = 5;
 
 const plumbing = [
-  'Plumbing basics: finding your main and angle valves to shut off water',
-  'Fixing a dripping tap: replacing washers and cartridges',
-  'Replacing a tap',
-  'Cleaning clogged tap aerators',
-  'Descaling and cleaning a showerhead',
-  'Replacing a showerhead or health faucet',
-  'Unclogging kitchen sinks and wash basins',
-  'Clearing slow floor drains and cleaning bottle traps',
-  'Fixing a running flush tank',
-  'Sealing minor leaks with thread tape and silicone',
-  'A simple monthly maintenance check',
+  'Plumbing basics: shut-off valves, tools and how your home’s water lines run',
+  'Taps: repair, replace or add accessories',
+  'Showerheads: install, repair, add filters and fix diverters',
+  'Jet spray (health faucet) repair',
+  'Toilets: flush tank and toilet repairs, seat cover fitting',
+  'Replacing an external flush tank',
+  'Clearing blockages: toilet, wash basin and floor drains',
+  'Wash basin leaks, connection hoses and water couplings',
+  'Bathroom fittings: soap and towel holders, shelves, drain covers',
+  'Fixing leaks at geysers, shut-off valves and external PVC pipes',
+  'Water tank repairs and motor installation',
   'Knowing when to call a plumber',
 ];
 
