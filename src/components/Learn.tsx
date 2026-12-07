@@ -74,14 +74,13 @@ export function Learn() {
           </span>
           <div>
             <p className="font-display text-2xl font-extrabold tracking-tight">
-              The hero code: real heroes know their limits.
+              Every home hero knows their limits.
             </p>
             <p className="mt-1.5 text-[15px] leading-relaxed text-[#3A4260]">
-              Training covers only clearly defined, safe household maintenance
-              activities. Electrical repairs involving wiring, distribution
-              boards or fixed electrical circuits must be handled by qualified
-              professionals. We do not encourage customers to undertake
-              hazardous electrical or plumbing work.
+              This course has your back for most everyday fixes around the
+              house, all taught safety-first. For anything beyond what it
+              covers, call a qualified electrician or plumber. Knowing when
+              to make that call is part of the course.
             </p>
           </div>
         </aside>
