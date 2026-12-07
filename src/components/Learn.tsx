@@ -1,5 +1,8 @@
-import type { ReactNode } from 'react';
-import { BoltIcon, DropletIcon, ShieldCheckIcon } from './Icon';
+import { useId, useState, type ReactNode } from 'react';
+import { BoltIcon, ChevronIcon, DropletIcon, ShieldCheckIcon } from './Icon';
+
+// Each course card shows this many topics until "Show all" is pressed.
+const PREVIEW_COUNT = 5;
 
 const plumbing = [
   'Plumbing basics: finding your main and angle valves to shut off water',
@@ -45,7 +48,7 @@ export function Learn() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid items-start gap-6 lg:grid-cols-2">
           <PowerSet
             tone="leaf"
             label="Power set 01"
@@ -103,6 +106,10 @@ function PowerSet({
   const accentBg = tone === 'leaf' ? 'bg-leaf' : 'bg-amber-brand';
   const accentText = tone === 'leaf' ? 'text-leaf' : 'text-amber-brand';
   const accentBorder = tone === 'leaf' ? 'border-leaf' : 'border-amber-brand';
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const hiddenCount = Math.max(0, topics.length - PREVIEW_COUNT);
+  const visible = expanded ? topics : topics.slice(0, PREVIEW_COUNT);
 
   return (
     <article className="flex flex-col gap-6 rounded-[28px] border-2 border-ink-line bg-ink-soft p-7 sm:p-8">
@@ -115,8 +122,8 @@ function PowerSet({
           <h3 className="text-[28px] tracking-tight sm:text-[30px]">{title}</h3>
         </div>
       </div>
-      <ol className="flex flex-col gap-2 text-base">
-        {topics.map((t, i) => {
+      <ol id={listId} className="flex flex-col gap-2 text-base">
+        {visible.map((t, i) => {
           // The last topic in each set is "know when to call a pro" — flag it with a dashed outline.
           const last = i === topics.length - 1;
           return (
@@ -130,6 +137,18 @@ function PowerSet({
           );
         })}
       </ol>
+      {hiddenCount > 0 && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded((v) => !v)}
+          className={`inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border-[1.5px] px-5 text-[15px] font-bold transition hover:bg-white/5 ${accentBorder} ${accentText}`}
+        >
+          {expanded ? 'Show fewer' : `Show all ${topics.length} topics`}
+          <ChevronIcon size={16} strokeWidth={2.6} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+        </button>
+      )}
     </article>
   );
 }
