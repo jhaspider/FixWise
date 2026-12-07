@@ -129,7 +129,7 @@ function ApprenticeCard() {
           <div className="flex flex-col gap-2 px-6 pb-4 pt-3.5">
             <div className="flex justify-between text-[13px] font-bold">
               <span>Skills to unlock</span>
-              <span>18</span>
+              <span>24</span>
             </div>
             <div className="flex gap-1" aria-hidden>
               {Array.from({ length: 6 }, (_, i) => (

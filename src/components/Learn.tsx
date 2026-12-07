@@ -2,12 +2,18 @@ import type { ReactNode } from 'react';
 import { BoltIcon, DropletIcon, ShieldCheckIcon } from './Icon';
 
 const plumbing = [
-  'Understanding taps and fittings',
-  'Cleaning tap aerators',
-  'Replacing showerheads',
-  'Understanding flush tank mechanisms',
-  'Identifying minor accessible leaks',
-  'Recognising when a plumber is required',
+  'Plumbing basics: finding your main and angle valves to shut off water',
+  'Fixing a dripping tap: replacing washers and cartridges',
+  'Replacing a tap',
+  'Cleaning clogged tap aerators',
+  'Descaling and cleaning a showerhead',
+  'Replacing a showerhead or health faucet',
+  'Unclogging kitchen sinks and wash basins',
+  'Clearing slow floor drains and cleaning bottle traps',
+  'Fixing a running flush tank',
+  'Sealing minor leaks with thread tape and silicone',
+  'A simple monthly maintenance check',
+  'Knowing when to call a plumber',
 ];
 
 const electrical = [
@@ -30,7 +36,7 @@ export function Learn() {
     <section id="learn" className="scroll-mt-20 bg-ink py-20 text-white md:py-28">
       <div className="container-tight">
         <div className="max-w-3xl">
-          <p className="eyebrow-dark">Course content · 18 skills</p>
+          <p className="eyebrow-dark">Course content · 24 skills</p>
           <h2 className="heading-xl mt-4">Practical skills for everyday life.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-mist">
             A focused curriculum covering the things that come up most often in
