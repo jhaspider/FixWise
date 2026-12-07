@@ -63,7 +63,7 @@ export function Hero() {
               className="inline-flex min-h-[56px] items-center rounded-2xl border-2 border-ink-line px-6 font-semibold text-white transition hover:bg-white hover:text-ink"
               onClick={() => trackEvent('cta_explore_learn_click', { location: 'hero_secondary' })}
             >
-              See the skill tree
+              See the course content
             </a>
           </div>
 
@@ -129,7 +129,7 @@ function ApprenticeCard() {
           <div className="flex flex-col gap-2 px-6 pb-4 pt-3.5">
             <div className="flex justify-between text-[13px] font-bold">
               <span>Skills to unlock</span>
-              <span>12</span>
+              <span>24</span>
             </div>
             <div className="flex gap-1" aria-hidden>
               {Array.from({ length: 6 }, (_, i) => (

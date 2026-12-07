@@ -9,7 +9,7 @@ const SKILLS = [
   'Know when to call a pro',
 ];
 
-/** Decorative scrolling strip of skills. Hidden from screen readers; the skill tree lists them properly. */
+/** Decorative scrolling strip of skills. Hidden from screen readers; the course content section lists them properly. */
 export function Marquee() {
   const row = SKILLS.flatMap((s) => [s, '✦']);
   return (
