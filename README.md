@@ -99,6 +99,10 @@ The provider is only referenced in `src/components/DemoForm.tsx` (endpoint, payl
 
 ## Deploy
 
+**Production setup for selfclap.in (Azure Static Web Apps + Cloudflare, all on free plans): see [docs/DEPLOY.md](docs/DEPLOY.md).** GitHub Actions deploys every push to `main` automatically once it's set up.
+
+Other options:
+
 The output is a fully static site in `dist/`. Any static host works:
 
 - **Vercel / Netlify / Cloudflare Pages**: point the project at this repo, build command `npm run build`, output directory `dist`, and add `VITE_WEB3FORMS_ACCESS_KEY` as an environment variable in the dashboard.
