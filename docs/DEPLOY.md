@@ -18,7 +18,7 @@ visitor ──► Cloudflare (DNS, CDN, SSL)  ──►  Azure Static Web Apps (
 | `infra/01-azure-create.sh` | Creates the resource group and the Static Web App (Free), then stores its deploy token as a GitHub secret. |
 | `infra/02-connect-domain.sh` | Creates the Cloudflare DNS records, adds `selfclap.in` and `www.selfclap.in` to Azure, publishes the TXT validation token, and waits until both have SSL. |
 | `infra/03-cloudflare-proxy.sh on\|off` | Turns Cloudflare's proxy/CDN on (with SSL **Full (strict)** and Always Use HTTPS) or back off. |
-| `.github/workflows/azure-static-web-apps.yml` | On every push to `main`: install, lint, build, deploy. Pull requests get a temporary preview URL. |
+| `.github/workflows/azure-static-web-apps.yml` | Runs only when code is merged or pushed to `main`: install, lint, build, deploy. Pull requests don't trigger it. You can also redeploy `main` by hand from the Actions tab. |
 | `public/staticwebapp.config.json` | Azure hosting rules: long cache for hashed assets, no-cache for `index.html`, security headers. |
 
 All scripts are safe to re-run. Settings (names, region, domain) are in `infra/config.sh`.
