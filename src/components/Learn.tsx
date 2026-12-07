@@ -20,18 +20,18 @@ const plumbing = [
 ];
 
 const electrical = [
-  'Electrical safety basics: switch off at the MCB before you touch anything',
-  'MCBs, RCCBs and circuit breakers: why they trip and how to reset safely',
-  'Checking for live wires with a line tester',
-  'Changing bulbs and tube lights',
-  'Insulating loose wire joints with electrical tape',
-  'Replacing a ceiling-fan capacitor',
-  'Replacing a faulty switch',
-  'Replacing a rewireable fuse',
-  'Using your tools safely: tester, pliers, screwdrivers and drill',
-  'Drilling into walls without hitting hidden wires, plus wiring basics',
-  'Recognising warning signs: burning smells, sparks, warm switches',
-  'Knowing when to call a qualified electrician',
+  'Electrical basics and safety: switching off at the MCB, testing for live wires, warning signs',
+  'Switches and sockets: repair, replace or install',
+  'Installing an external (surface-mounted) switch box',
+  'Plugs and fan regulators: replace or install',
+  'Bulbs, tube lights and bulb holders: replace, repair or install',
+  'Ceiling and outdoor lights: replace or install',
+  'Fans: installing ceiling, wall-mount and exhaust fans',
+  'External wiring in casing and conduit',
+  'Doorbells and video door phones: replace or install',
+  'TV, soundbar and home theatre setup',
+  'Inverter care and stabiliser installation',
+  'MCBs and EV chargers: how they work, and when to call a licensed electrician',
 ];
 
 export function Learn() {
