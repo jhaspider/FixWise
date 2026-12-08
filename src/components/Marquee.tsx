@@ -1,11 +1,12 @@
 const SKILLS = [
-  'Taps & fittings',
-  'Tap aerators',
+  'Leaky taps',
+  'Blocked drains',
+  'Running flush tanks',
   'Showerheads',
-  'Flush tanks',
-  'Light bulbs',
-  'MCBs',
-  'Warning signs',
+  'Switches & sockets',
+  'Ceiling fans',
+  'Fan regulators',
+  'Video door phones',
   'Know when to call a pro',
 ];
 
