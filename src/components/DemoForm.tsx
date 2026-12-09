@@ -405,7 +405,7 @@ export function DemoForm() {
 /** Dark "mission briefing" section: pitch on the left, the white form card (with an amber offset) on the right. */
 function DemoShell({ children }: { children: React.ReactNode }) {
   return (
-    <section id="demo" className="relative scroll-mt-16 overflow-hidden bg-ink py-20 text-white md:py-28">
+    <section aria-label="Request a free demo" className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1D2747_1.2px,transparent_1.2px)] [background-size:22px_22px]"
@@ -450,7 +450,10 @@ function DemoShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="relative lg:col-span-7">
+        {/* "#demo" links land on the form itself, not the section top: on phones the
+            pitch column sits above the form, so the section top left the form off-screen.
+            scroll-mt keeps the form clear of the sticky header. */}
+        <div id="demo" className="relative scroll-mt-24 lg:col-span-7">
           <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
           <div className="relative rounded-[28px] border-[3px] border-ink bg-white p-6 text-ink sm:p-8">
             {children}
