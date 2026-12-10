@@ -402,29 +402,48 @@ export function DemoForm() {
   );
 }
 
-/** Dark "mission briefing" section: pitch on the left, the white form card (with an amber offset) on the right. */
+/**
+ * Dark "mission briefing" section. "#demo" links land on the section top, and on
+ * phones the form must already be partly in view there, so the stacking order is:
+ * short intro → form → reassurance (ticks + call-back card). On desktop the intro
+ * and reassurance share the left column and the form sits on the right.
+ */
 function DemoShell({ children }: { children: React.ReactNode }) {
   return (
-    <section aria-label="Request a free demo" className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+    <section
+      id="demo"
+      className="relative scroll-mt-[73px] overflow-hidden bg-ink pb-20 pt-8 text-white md:py-28"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1D2747_1.2px,transparent_1.2px)] [background-size:22px_22px]"
       />
-      <div className="container-tight relative grid items-start gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="container-tight relative grid items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
+        {/* 1. Intro: kept short so the form starts within the first screen on phones. */}
+        <div className="lg:col-span-5 lg:row-start-1">
           <span className="inline-flex rounded-full bg-amber-brand px-3.5 py-2 text-[13px] font-extrabold uppercase tracking-wide text-ink">
             Level 01 · Your free demo
           </span>
-          <h2 className="mt-6 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">
+          <h2 className="mt-4 text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] [text-wrap:balance] md:mt-6">
             Interested in learning these skills?
           </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-[#C9D0E4]">
-            We are speaking with Bengaluru households to understand their
-            needs and shape our pilot programme. Request a free demonstration
-            and help us build something useful.
+          <p className="mt-3 text-base leading-relaxed text-[#C9D0E4] md:mt-5 md:text-[17px]">
+            We're shaping our Bengaluru pilot with households like yours. Book
+            a free demo and help us build something useful.
           </p>
+        </div>
 
-          <ul className="mt-7 flex flex-col gap-3 text-base">
+        {/* 2. Form: second on phones, right-hand column on desktop. */}
+        <div className="relative lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+          <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
+          <div className="relative rounded-[28px] border-[3px] border-ink bg-white p-6 text-ink sm:p-8">
+            {children}
+          </div>
+        </div>
+
+        {/* 3. Reassurance: below the form on phones, under the intro on desktop. */}
+        <div className="mt-4 lg:col-span-5 lg:row-start-2 lg:mt-0">
+          <ul className="flex flex-col gap-3 text-base">
             {[
               'A short, no-obligation conversation',
               'An at-home demonstration where it makes sense',
@@ -449,21 +468,10 @@ function DemoShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
-
-        {/* "#demo" links land on the form itself, not the section top: on phones the
-            pitch column sits above the form, so the section top left the form off-screen.
-            scroll-mt keeps the form clear of the sticky header. */}
-        <div id="demo" className="relative scroll-mt-24 lg:col-span-7">
-          <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
-          <div className="relative rounded-[28px] border-[3px] border-ink bg-white p-6 text-ink sm:p-8">
-            {children}
-          </div>
-        </div>
       </div>
     </section>
   );
 }
-
 
 function Field({
   id,
