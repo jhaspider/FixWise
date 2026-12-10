@@ -220,7 +220,7 @@ export function DemoForm() {
                     className={`input ${errors.name ? 'input-error' : ''}`}
                     value={values.name}
                     onChange={(e) => setField('name', e.target.value)}
-                    placeholder="Priya Sharma"
+                    placeholder="e.g. Priya Sharma"
                   />
                 }
               />
@@ -239,7 +239,7 @@ export function DemoForm() {
                     className={`input ${errors.phone ? 'input-error' : ''}`}
                     value={values.phone}
                     onChange={(e) => setField('phone', e.target.value)}
-                    placeholder="98765 43210"
+                    placeholder="e.g. 9876543210"
                   />
                 }
               />
@@ -259,7 +259,7 @@ export function DemoForm() {
                     className={`input ${errors.locality ? 'input-error' : ''}`}
                     value={values.locality}
                     onChange={(e) => setField('locality', e.target.value)}
-                    placeholder="Indiranagar / 560038"
+                    placeholder="e.g. Indiranagar / 560038"
                   />
                 }
               />
@@ -354,7 +354,7 @@ export function DemoForm() {
                     className="input resize-y"
                     value={values.problems}
                     onChange={(e) => setField('problems', e.target.value)}
-                    placeholder="Dripping taps, flush tank issues, flickering lights…"
+                    placeholder="e.g. Dripping taps, flush tank issues, flickering lights…"
                   />
                 }
               />
