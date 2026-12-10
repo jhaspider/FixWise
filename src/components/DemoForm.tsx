@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRightIcon, CheckIcon, PhoneIcon } from './Icon';
 import { trackEvent } from '../lib/analytics';
 
@@ -403,73 +403,192 @@ export function DemoForm() {
 }
 
 /**
- * Dark "mission briefing" section. "#demo" links land on the section top, and on
- * phones the form must already be partly in view there, so the stacking order is:
- * short intro → form → reassurance (ticks + call-back card). On desktop the intro
- * and reassurance share the left column and the form sits on the right.
+ * Dark "mission briefing" section. "#demo" links land on the section top.
+ * Desktop: intro + reassurance on the left, form on the right.
+ * Phones: the intro, the ticks and the call-back card become a short swipeable,
+ * auto-advancing carousel above the form, so the form is already in view.
  */
-function DemoShell({ children }: { children: React.ReactNode }) {
+function DemoShell({ children }: { children: ReactNode }) {
   return (
     <section
       id="demo"
-      className="relative scroll-mt-[73px] overflow-hidden bg-ink pb-20 pt-8 text-white md:py-28"
+      className="relative scroll-mt-[73px] overflow-hidden bg-ink pb-20 pt-6 text-white md:py-28"
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1D2747_1.2px,transparent_1.2px)] [background-size:22px_22px]"
       />
-      <div className="container-tight relative grid items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
-        {/* 1. Intro: kept short so the form starts within the first screen on phones. */}
-        <div className="lg:col-span-5 lg:row-start-1">
-          <span className="inline-flex rounded-full bg-amber-brand px-3.5 py-2 text-[13px] font-extrabold uppercase tracking-wide text-ink">
-            Level 01 · Your free demo
-          </span>
-          <h2 className="mt-4 text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] [text-wrap:balance] md:mt-6">
-            Interested in learning these skills?
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#C9D0E4] md:mt-5 md:text-[17px]">
-            We're shaping our Bengaluru pilot with households like yours. Book
-            a free demo and help us build something useful.
-          </p>
+      <div className="container-tight relative grid items-start gap-8 lg:grid-cols-12 lg:gap-14">
+        {/* min-w-0: a grid item otherwise grows to fit the carousel's full scroll width */}
+        <div className="min-w-0 lg:hidden">
+          <IntroCarousel />
         </div>
 
-        {/* 2. Form: second on phones, right-hand column on desktop. */}
-        <div className="relative lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+        <div className="hidden lg:col-span-5 lg:block">
+          <DemoIntro />
+          <DemoTicks className="mt-7" />
+          <TalkCard className="mt-8" />
+        </div>
+
+        <div className="relative lg:col-span-7">
           <div aria-hidden className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-amber-brand" />
           <div className="relative rounded-[28px] border-[3px] border-ink bg-white p-6 text-ink sm:p-8">
             {children}
           </div>
         </div>
-
-        {/* 3. Reassurance: below the form on phones, under the intro on desktop. */}
-        <div className="mt-4 lg:col-span-5 lg:row-start-2 lg:mt-0">
-          <ul className="flex flex-col gap-3 text-base">
-            {[
-              'A short, no-obligation conversation',
-              'An at-home demonstration where it makes sense',
-              'Your feedback shapes the pilot programme',
-            ].map((b) => (
-              <li key={b} className="flex items-center gap-3">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-leaf text-ink">
-                  <CheckIcon size={16} strokeWidth={3} aria-hidden />
-                </span>
-                {b}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex items-center gap-3.5 rounded-2xl border-[1.5px] border-ink-line bg-ink-soft p-5">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-brand text-ink">
-              <PhoneIcon size={22} strokeWidth={2.2} aria-hidden />
-            </span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-ink-mist">Prefer to talk?</p>
-              <p className="font-semibold">We'll call you back once you submit the form.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
+  );
+}
+
+function DemoIntro() {
+  return (
+    <div>
+      <span className="inline-flex rounded-full bg-amber-brand px-3.5 py-2 text-[13px] font-extrabold uppercase tracking-wide text-ink">
+        Level 01 · Your free demo
+      </span>
+      <h2 className="mt-4 text-[clamp(2rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] [text-wrap:balance] md:mt-6">
+        Interested in learning these skills?
+      </h2>
+      <p className="mt-3 text-base leading-relaxed text-[#C9D0E4] md:mt-5 md:text-[17px]">
+        We're shaping our Bengaluru pilot with households like yours. Book a
+        free demo and help us build something useful.
+      </p>
+    </div>
+  );
+}
+
+const DEMO_TICKS = [
+  'A short, no-obligation conversation',
+  'An at-home demonstration where it makes sense',
+  'Your feedback shapes the pilot programme',
+];
+
+function DemoTicks({ className = '' }: { className?: string }) {
+  return (
+    <ul className={`flex flex-col gap-3 text-base ${className}`}>
+      {DEMO_TICKS.map((b) => (
+        <li key={b} className="flex items-center gap-3">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-leaf text-ink">
+            <CheckIcon size={16} strokeWidth={3} aria-hidden />
+          </span>
+          {b}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TalkCard({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-center gap-3.5 rounded-2xl border-[1.5px] border-ink-line bg-ink-soft p-5 ${className}`}>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-brand text-ink">
+        <PhoneIcon size={22} strokeWidth={2.2} aria-hidden />
+      </span>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-wide text-ink-mist">Prefer to talk?</p>
+        <p className="font-semibold">We'll call you back once you submit the form.</p>
+      </div>
+    </div>
+  );
+}
+
+const SLIDE_MS = 4500; // time each slide stays before advancing
+const RESUME_MS = 8000; // pause after someone swipes or taps a dot
+
+/**
+ * Phone-only carousel: native horizontal scroll-snap (so swiping just works),
+ * auto-advancing right to left. Pauses after any touch, and doesn't auto-advance
+ * at all for people who ask for reduced motion.
+ */
+function IntroCarousel() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const pausedUntil = useRef(0);
+
+  const slides: { label: string; content: ReactNode }[] = [
+    { label: 'Interested in learning these skills?', content: <DemoIntro /> },
+    {
+      label: 'What the demo is',
+      content: (
+        <div>
+          <p className="mb-4 font-display text-2xl font-extrabold tracking-tight">What to expect</p>
+          <DemoTicks />
+        </div>
+      ),
+    },
+    { label: 'Prefer to talk?', content: <TalkCard /> },
+  ];
+
+  const goTo = useCallback((i: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => {
+      const el = trackRef.current;
+      if (!el || Date.now() < pausedUntil.current || document.hidden) return;
+      if (el.getBoundingClientRect().bottom < 0) return; // not on screen
+      const next = (Math.round(el.scrollLeft / el.clientWidth) + 1) % slides.length;
+      goTo(next);
+    }, SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [goTo, slides.length]);
+
+  const pause = () => {
+    pausedUntil.current = Date.now() + RESUME_MS;
+  };
+
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label="About the free demo">
+      <div
+        ref={trackRef}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          setActive(Math.round(el.scrollLeft / el.clientWidth));
+        }}
+        onPointerDown={pause}
+        onTouchStart={pause}
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {slides.map((s, i) => (
+          <div
+            key={s.label}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${slides.length}: ${s.label}`}
+            className="flex w-full min-w-0 shrink-0 snap-start items-center"
+          >
+            <div className="w-full">{s.content}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-2 flex items-center gap-1">
+        {slides.map((s, i) => (
+          <button
+            key={s.label}
+            type="button"
+            aria-label={`Show slide ${i + 1}: ${s.label}`}
+            aria-current={active === i}
+            onClick={() => {
+              pause();
+              goTo(i);
+            }}
+            className="grid h-11 min-w-[32px] place-items-center"
+          >
+            <span
+              className={`block h-2 rounded-full transition-all ${
+                active === i ? 'w-7 bg-amber-brand' : 'w-2 bg-ink-line'
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
