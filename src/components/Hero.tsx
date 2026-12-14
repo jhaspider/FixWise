@@ -36,16 +36,18 @@ export function Hero() {
               Learn to fix your home, at home.
             </span>
             <span className="mt-4 block text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.1] tracking-[-0.02em] text-[#C9D0E4]">
-              We bring the tools and the trainer.
+              A plumbing &amp; electrical apprentice program to master the
+            everyday fixes a home needs. 
+              <br /><br />We bring the tools and the trainer.
               <br />
               <span className="text-amber-brand">You earn the clap.</span>
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#C9D0E4]">
+          {/* <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#C9D0E4]">
             A plumbing &amp; electrical apprentice program to master the
             everyday fixes a home needs.
-          </p>
+          </p> */}
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
