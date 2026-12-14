@@ -43,10 +43,8 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#C9D0E4]">
-            Learn basic electrical safety and plumbing maintenance through
-            practical, hands-on training at your home. Save on everyday
-            maintenance, develop useful life skills and become the person your
-            home can count on.
+            A plumbing &amp; electrical apprentice program to master the
+            everyday fixes a home needs.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
